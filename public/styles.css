@@ -1,0 +1,7 @@
+body{
+    background-color: pink;
+    .title{
+        font-family: Inter;
+        font-size: 18px;
+    }
+}

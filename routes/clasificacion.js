@@ -7,6 +7,7 @@ router.get('/', (req, res) => {
     const sql = `
         SELECT 
             e.nombre AS equipo,
+            e.imagen_url AS imagen,
             COUNT(p.id) AS PJ,
             SUM(CASE 
                 WHEN (p.equipo_local_id = e.id AND p.puntos_local > p.puntos_visitante) OR 

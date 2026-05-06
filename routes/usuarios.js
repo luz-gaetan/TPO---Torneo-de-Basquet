@@ -8,10 +8,8 @@ router.post('/', async (req, res) => {
   const { nombre, apellido, usuario, password } = req.body;
 
   try {
-    // 1. hashear password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // 2. guardar en DB
     const sql = 'INSERT INTO usuarios (nombre, apellido, usuario, password) VALUES (?, ?, ?, ?)';
 
     db.query(sql, [nombre, apellido, usuario, hashedPassword], (err, result) => {
@@ -30,6 +28,43 @@ router.post('/', async (req, res) => {
 });
 
 // Login
+router.post('/login', async (req, res) => {
+    const { usuario, password } = req.body;
+
+    if (!usuario || !password) {
+        return res.status(400).send('Usuario y contraseña requeridos.');
+    }
+
+    try {
+        const sql = 'SELECT * FROM usuarios WHERE usuario = ?';
+        db.query(sql, [usuario], async (err, results) => {
+            if (err) {
+                console.error(err);
+                return res.status(500).send('Error en el servidor');
+            }
+
+            if (results.length === 0) {
+                return res.status(401).send('Usuario o contraseña incorrectos.');
+            }
+
+            const user = results[0];
+
+            const match = await bcrypt.compare(password, user.password);
+
+            if (match) {
+                res.status(200).json({
+                    mensaje: 'Login exitoso',
+                    user: { id: user.id, nombre: user.nombre, usuario: user.usuario }
+                });
+            } else {
+                res.status(401).send('Usuario o contraseña incorrectos.');
+            }
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('Error al procesar el login.');
+    }
+});
 
 
 module.exports = router;

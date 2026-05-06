@@ -25,6 +25,3 @@ function cargarEquipos() {
             document.getElementById('contenedor-equipos').innerHTML = 'Error al cargar los datos.';
         });
 }
-
-// Ejecutamos la función apenas carga la página
-document.addEventListener('DOMContentLoaded', cargarEquipos);

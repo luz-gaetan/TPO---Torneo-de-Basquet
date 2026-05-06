@@ -4,15 +4,15 @@ const db = require('../db/db');
 
 // Crear equipo
 router.post('/', async (req, res) => {
-  const { nombre, localidad } = req.body;
+  const { nombre, localidad, imagen_url } = req.body;
 
   if (!nombre || !localidad) {
     return res.status(400).send('Faltan datos obligatorios');
   }
   try {
-    const sql = 'INSERT INTO equipos (nombre, localidad) VALUES (?, ?)';
+    const sql = 'INSERT INTO equipos (nombre, localidad, imagen_url) VALUES (?, ?, ?)';
 
-    db.query(sql, [nombre, localidad], (err, result) => {
+    db.query(sql, [nombre, localidad, imagen_url], (err, result) => {
         if (err) {
             console.error(err);
             return res.status(500).send('Error al crear equipo');
@@ -34,7 +34,8 @@ router.get('/', (req, res) => {
             e.nombre AS equipo_nombre,
             e.localidad,
             ent.nombre AS entrenador_nombre,
-            ent.apellido AS entrenador_apellido
+            ent.apellido AS entrenador_apellido,
+            e.imagen_url AS imagen
         FROM equipos e
         LEFT JOIN entrenadores ent ON e.id = ent.id_equipo
     `;

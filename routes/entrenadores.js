@@ -78,6 +78,7 @@ router.put('/edit/:id', (req, res) => {
 
 });
 
+// Eliminar entrenador
 router.delete('/delete/:id', (req, res) => {
     const { id } = req.params;
 

@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../db/db');
+const { verificarToken } = require('../middlewares/auth');
 
 // Crear partido
-router.post('/', async (req, res) => {
+router.post('/', verificarToken, async (req, res) => {
   const { equipo_local_id, equipo_visitante_id, fecha, horario, lugar } = req.body;
 
   if (!equipo_local_id || !equipo_visitante_id || !fecha || !horario || !lugar) {
@@ -33,15 +34,19 @@ router.post('/', async (req, res) => {
 // Listar partidos
 router.get('/', (req, res) => {
     const sql = `
-        SELECT
+        SELECT 
             p.id,
             p.fecha,
             p.horario,
             p.lugar,
-            el.nombre AS equipo_local,
-            ev.nombre AS equipo_visitante,
             p.puntos_local,
-            p.puntos_visitante
+            p.puntos_visitante,
+            p.equipo_local_id,
+            p.equipo_visitante_id,
+            el.nombre AS equipo_local,
+            el.imagen_url AS imagen_local,
+            ev.nombre AS equipo_visitante,
+            ev.imagen_url AS imagen_visitante
         FROM partidos p
         INNER JOIN equipos el ON p.equipo_local_id = el.id
         INNER JOIN equipos ev ON p.equipo_visitante_id = ev.id
@@ -50,53 +55,14 @@ router.get('/', (req, res) => {
     db.query(sql, (err, results) => {
         if (err) {
             console.error(err);
-            return res.status(500).send('Error al listar partidos');
+            return res.status(500).send('Error al obtener partidos');
         }
-
-        if (results.length === 0){
-            return res.status(200).json([]);
-        }
-
         res.json(results);
     });
 });
 
-// Modificar partido
-router.put('/edit/:id', (req, res) => {
-    const {id} = req.params;
-    const {equipo_local_id, equipo_visitante_id, fecha, horario, lugar} = req.body;
-    
-    if (equipo_local_id && equipo_visitante_id && equipo_local_id === equipo_visitante_id){
-        return res.status(400).send('Los equipos deben ser distintos');
-    }
-
-    const sql = `
-        UPDATE partidos
-        SET equipo_local_id = COALESCE (?, equipo_local_id),
-            equipo_visitante_id = COALESCE (?, equipo_visitante_id),
-            fecha = COALESCE (?, fecha),
-            horario = COALESCE (?, horario),
-            lugar = COALESCE (?, lugar)
-        WHERE id = ?
-    `;
-
-    db.query (sql, [equipo_local_id || null, equipo_visitante_id || null, fecha || null, horario || null, lugar || null, id], (err, result) => {
-        if (err){
-            console.error(err);
-            return res.status(500).send('Error al actualizar el partido');
-        }
-
-        if (result.affectedRows === 0){
-            return res.status(404).send('Partio no encontrado');
-        }
-
-        res.send('Partido actualizado con éxito');
-    })
-
-});
-
 // Eliminar partido
-router.delete('/delete/:id', (req, res) => {
+router.delete('/delete/:id', verificarToken, (req, res) => {
     const { id } = req.params;
 
     const sql = 'DELETE FROM partidos WHERE id = ?';
@@ -115,7 +81,7 @@ router.delete('/delete/:id', (req, res) => {
 });
 
 // Cargar o Editar resultado de un partido
-router.patch('/resultado/:id', (req, res) => {
+router.patch('/resultado/:id', verificarToken, (req, res) => {
     const { id } = req.params;
     const { puntos_local, puntos_visitante } = req.body;
 
@@ -130,21 +96,21 @@ router.patch('/resultado/:id', (req, res) => {
     const sql = `
         UPDATE partidos 
         SET puntos_local = ?, 
-            puntos_visitante = ? 
+            puntos_visitante = ?
         WHERE id = ?
     `;
 
     db.query(sql, [puntos_local, puntos_visitante, id], (err, result) => {
         if (err) {
             console.error(err);
-            return res.status(500).send('Error al registrar el resultado.');
+            return res.status(500).send('Error al cargar resultado');
         }
 
         if (result.affectedRows === 0) {
-            return res.status(404).send('Partido no encontrado.');
+            return res.status(404).send('Partido no encontrado');
         }
 
-        res.send('Resultado actualizado con éxito.');
+        res.send('Resultado cargado con éxito');
     });
 });
 

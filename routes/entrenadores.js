@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../db/db');
+const { verificarToken } = require('../middlewares/auth');
 
-// Crear entrenador
-router.post('/', async (req, res) => {
+// Crear entrenador -> PROTEGIDO
+router.post('/', verificarToken, async (req, res) => {
   const { nombre, apellido, id_equipo } = req.body;
 
   if (!nombre || !apellido || !id_equipo) {
@@ -40,14 +41,14 @@ router.get('/', (req, res) => {
     db.query(sql, (err, results) => {
         if (err) {
             console.error(err);
-            return res.status(500).send('Error al obtener los entrenadores');
+            return res.status(500).send('Error al obtener entrenadores');
         }
         res.json(results);
     });
 });
 
 // Modificar entrenador
-router.put('/edit/:id', (req, res) => {
+router.put('/edit/:id', verificarToken, (req, res) => {
     const {id} = req.params;
     const {nombre, apellido, id_equipo} = req.body;
 
@@ -79,7 +80,7 @@ router.put('/edit/:id', (req, res) => {
 });
 
 // Eliminar entrenador
-router.delete('/delete/:id', (req, res) => {
+router.delete('/delete/:id', verificarToken, (req, res) => {
     const { id } = req.params;
 
     const sql = 'DELETE FROM entrenadores WHERE id = ?';
@@ -87,14 +88,15 @@ router.delete('/delete/:id', (req, res) => {
     db.query(sql, [id], (err, result) => {
         if (err) {
             console.error(err);
-            return res.status(500).send('Error al eliminar el entrenador');
+            return res.status(500).send('Error al eliminar entrenador');
         }
 
         if (result.affectedRows === 0) {
             return res.status(404).send('Entrenador no encontrado');
         }
 
-        res.send('Entrenador eliminado correctamente');
+        res.send('Entrenador eliminado con éxito');
     });
 });
+
 module.exports = router;

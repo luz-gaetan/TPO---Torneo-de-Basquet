@@ -19,6 +19,6 @@ app.use('/jugadores', jugadoresRoutes);
 app.use('/partidos', partidosRoutes);
 app.use('/clasificacion', clasificacionRoutes);
 
-app.listen(3000, () => {
-  console.log('Servidor en http://localhost:3000');
+app.listen(3001, () => {
+  console.log('Servidor en http://localhost:3001');
 });

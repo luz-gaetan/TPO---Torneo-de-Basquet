@@ -1,9 +1,11 @@
 import { useEffect, useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const ListadoEquipos = () => {
   const [equipos, setEquipos] = useState([]);
-  const API_URL = "http://localhost:3000"; 
+  const API_URL = "http://localhost:3001"; 
   const scrollRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetch(`${API_URL}/equipos`)
@@ -24,18 +26,22 @@ const ListadoEquipos = () => {
         <div className='header'>
             <span className='titulo'>Equipos</span>
             <div className='flechas'>
-                <span onClick={() => mover('izquierda')} class="material-symbols-outlined">arrow_left_alt</span>
-                <span onClick={() => mover('derecha')} class="material-symbols-outlined">arrow_right_alt</span>
+                <span onClick={() => mover('izquierda')} className="material-symbols-outlined">arrow_left_alt</span>
+                <span onClick={() => mover('derecha')} className="material-symbols-outlined">arrow_right_alt</span>
             </div>
         </div>
 
         <div ref={scrollRef} className='carrousel'>
         {equipos.map((equipo) => (
-          <div key={equipo.id} className='item-equipo'>
+          <div 
+            key={equipo.id} 
+            className='item-equipo' 
+            onClick={() => navigate(`/torneo-de-basquet/equipos/${equipo.id}`)}
+            style={{ cursor: 'pointer' }}
+          >
             <img 
-              src={`${API_URL}/img/${equipo.imagen}`} 
+              src={`${API_URL}/img/${equipo.imagen || 'boca.png'}`} 
               alt={equipo.equipo_nombre} 
-              onError={(e) => e.target.src = 'https://via.placeholder.com/100?text=No+Img'}
             />
           </div>
         ))}

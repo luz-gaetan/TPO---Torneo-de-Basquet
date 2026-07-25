@@ -1,0 +1,1299 @@
+@media (min-width: 769px) {
+  .hamburger-btn {
+    display: none !important;
+  }
+
+  .secciones {
+    display: flex;
+    gap: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .secciones {
+    display: none !important;
+  }
+
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .login-actions {
+    gap: 20px !important;
+    display: grid !important;
+    grid-auto-flow: row !important;
+    justify-content: center;
+  }
+
+  .login-card {
+    padding: 60px 0px !important;
+  }
+}
+
+.login-page-body {
+  text-align: -webkit-center;
+
+  .login-card {
+    border-radius: 16px;
+    background-color: #FFF;
+    max-width: 750px;
+    margin: 20px;
+    padding: 60px;
+
+    .login-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-bottom: 40px;
+
+      .header-logo {
+        align-items: center;
+        display: grid;
+        grid-auto-flow: column;
+        gap: 24px;
+
+        img {
+          width: 50px;
+        }
+
+        .nameliga {
+          font-family: 'Oswald', sans-serif;
+          font-weight: 700;
+          font-style: italic;
+          font-size: 30px;
+          text-transform: uppercase;
+          color: #4a0404;
+        }
+      }
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 90%;
+
+      label {
+        font-weight: medium;
+        font-family: 'Inter';
+        color: #4a0404;
+      }
+
+      input {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        width: 95%;
+      }
+    }
+
+    .login-actions {
+      gap: 30px;
+      display: grid;
+      grid-auto-flow: column;
+      justify-content: center;
+
+      .btn-principal {
+        background-color: #4a0404;
+        color: #fff;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 160px;
+        font-weight: bold;
+        font-family: 'Inter', sans-serif;
+      }
+
+      .btn-secundario {
+        background-color: #FFF;
+        color: #4a0404;
+        padding: 10px 20px;
+        border: 1px solid #4a0404;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 160px;
+        font-weight: bold;
+        font-family: 'Inter', sans-serif;
+      }
+    }
+  }
+}
+
+
+/* Estilo para transformar el botón en un link del menú */
+.btn-nav-login,
+.btn-nav-login-mobile {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+}
+
+.btn-nav-login:hover,
+.btn-nav-login-mobile:hover {
+  color: #ff6600;
+  /* O tu color institucional bordeaux */
+}
+
+/* --- Estilos del Botón Hamburguesa --- */
+.hamburger-btn {
+  display: none;
+  /* Oculto en Desktop */
+  flex-direction: column;
+  justify-content: space-around;
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.hamburger-btn .bar {
+  width: 24px;
+  height: 3px;
+  background-color: #333;
+  /* Cambialo al color de tus líneas en el prototipo */
+  transition: all 0.3s ease;
+}
+
+/* Animación a cruz cuando se abre */
+.hamburger-btn .bar.open:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger-btn .bar.open:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-btn .bar.open:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* --- Estilos del Sidebar Mobile --- */
+.sidebar-mobile {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100vh;
+  background-color: #ffffff;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 80px 20px;
+  gap: 20px;
+  transition: right 0.3s ease;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.sidebar-mobile.active {
+  right: 0;
+  /* Se desliza hacia adentro */
+}
+
+.sidebar-mobile a,
+.btn-nav-login-mobile {
+  font-size: 1.2rem;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  text-align: left;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+
+/* Responsive: Activamos hamburguesa y ocultamos menú horizontal */
+@media (max-width: 768px) {
+  .secciones {
+    display: none;
+    /* Oculta el menú común en celular */
+  }
+
+  .hamburger-btn {
+    display: flex;
+    /* Muestra las tres rayitas */
+  }
+}
+
+
+
+
+/* ==========================================================================
+   PANTALLA COMPLETA: EQUIPOS (GRId DE TARJETAS)
+   ========================================================================== */
+
+.equipos-container {
+  padding: 40px 20px;
+  margin: 0 auto;
+  font-family: 'Inter';
+}
+
+.equipos-header {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: space-between;
+}
+
+.title{
+  font-family: 'Inter';
+  font-size: 24px;
+  font-weight: 500;
+  color: #4a0404;
+}
+
+.btn-text {
+      display: flex;
+    align-items: center;
+    color: #100F0F;
+    font-size: 14px;
+    gap: 8px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.btn-text:hover {
+  padding: 4px 8px;
+  background-color: #d6d6d6;
+  border-radius: 8px;
+}
+
+.btn-agregar:active {
+  transform: translateY(1px);
+}
+
+/* Rejilla de tarjetas responsiva */
+.equipos-grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 30px;
+  width: 100%;
+}
+
+/* Estilo de la Tarjeta Individual de Equipo */
+.equipo-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  border: 1px solid #eaeaea;
+  padding: 30px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.equipo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor del Escudo / Logo */
+.logo-container {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.equipo-logo {
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: contain;
+}
+
+/* Respaldo visual si no se encuentra la imagen */
+.placeholder-fallback {
+  width: 100px;
+  height: 100px;
+  background-color: #f8f9fa;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #ddd;
+}
+
+/* Información del Club */
+.equipo-info {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.equipo-info h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.35rem;
+  color: #1a1a1a;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.equipo-info .estadio {
+  color: #666666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Botón de acción: Ver Plantel */
+.btn-ver-mas {
+  background-color: #ff6600; /* Naranja básquet */
+  color: #ffffff;
+  border: none;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-ver-mas:hover {
+  background-color: #e05500;
+}
+
+/* Estado de carga o sin datos */
+.no-data {
+  text-align: center;
+  color: #888888;
+  grid-column: 1 / -1;
+  font-size: 1.1rem;
+  padding: 50px 0;
+}
+
+
+/* ==========================================================================
+   PANTALLA: ALTA UNIFICADA DE EQUIPOS (PROTOTIPO)
+   ========================================================================== */
+
+.alta-unificada-contenedor-page {
+  padding: 24px;
+  background-color: #F6F6F4;
+  font-family: 'Inter', sans-serif;
+}
+
+.alta-unificada-card {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  padding: 40px;
+  margin: 0 auto;
+  max-width: 1200px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.subtitulo-alta {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #4a0404;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
+  margin-top: 10px;
+}
+
+.fila-inputs, .fila-inputs-dos-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.fila-inputs-tres-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .fila-inputs, .fila-inputs-dos-col, .fila-inputs-tres-col {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.campo-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.campo-wrapper label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.campo-wrapper label .asterisco {
+  color: #E53E3E;
+}
+
+.campo-wrapper input {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  color: #333333;
+  outline: none;
+  background-color: #FFFFFF;
+  transition: border-color 0.2s;
+}
+
+.campo-wrapper input:focus {
+  border-color: #4a0404;
+}
+
+.separador-alta-proto {
+  border: none;
+  border-top: 1px solid #EDF2F7;
+  margin: 40px 0;
+}
+
+/* --- Estilos del Cargador de Archivos --- */
+.uploader-real-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.btn-upload-proto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #FFFFFF;
+  color: #4a0404;
+  border: 1px solid #4a0404;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.2s;
+}
+
+.btn-upload-proto:hover {
+  background-color: #FFF5F5;
+}
+
+.btn-upload-proto .icon-btn {
+  font-size: 18px;
+}
+
+/* Píldora del archivo cargado */
+.file-tag-proto {
+  display: inline-flex;
+  align-items: center;
+  background-color: #EFEFEF;
+  border-radius: 8px;
+  padding: 10px 16px;
+  gap: 12px;
+  font-size: 14px;
+  color: #718096;
+}
+
+.file-tag-proto .icon-pic {
+  font-size: 18px;
+  color: #4A5568;
+}
+
+.file-tag-proto .file-name {
+  color: #4A5568;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-tag-proto .file-size {
+  color: #A0AEC0;
+}
+
+.btn-remove-file-proto {
+  cursor: pointer;
+  color: #718096;
+  font-weight: bold;
+  padding: 0 4px;
+}
+
+.btn-remove-file-proto:hover {
+  color: #E53E3E;
+}
+
+/* Botón interactivo dinámico de jugadores */
+.contenedor-agregar-mas-proto {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.btn-agregar-jugador-proto {
+  background: none;
+  border: none;
+  color: #4A5568;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-agregar-jugador-proto:hover {
+  color: #4a0404;
+}
+
+/* --- Botones de Control Final --- */
+.contenedor-submit-final-proto {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.btn-cancelar-proto {
+  background-color: #FFFFFF;
+  color: #4a0404;
+  border: 1px solid #4a0404;
+  padding: 12px 40px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  width: 180px;
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.btn-cancelar-proto:hover {
+  background-color: #FFF5F5;
+}
+
+.btn-submit-alta-proto {
+  background-color: #4a0404;
+  color: #FFFFFF;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  width: 180px;
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.btn-submit-alta-proto:hover {
+  background-color: #350303;
+}
+
+/* Grilla específica de jugadores para contemplar el botón del tacho */
+.fila-inputs-jugador-con-accion {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 48px; /* 3 columnas iguales y un espacio justo para el tacho */
+  gap: 24px;
+  margin-bottom: 20px;
+  align-items: flex-end; /* Alinea el tacho justo al lado del input, no de la etiqueta */
+}
+
+@media (max-width: 768px) {
+  .fila-inputs-jugador-con-accion {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .accion-eliminar-wrapper {
+    justify-content: flex-end;
+    margin-top: -8px;
+  }
+}
+
+/* Contenedor del botón para centrar la visual */
+.accion-eliminar-wrapper {
+  display: flex;
+  height: 45px; /* Altura equivalente al input de texto */
+  align-items: center;
+  justify-content: center;
+}
+
+/* El botón del tachito en sí */
+.btn-eliminar-jugador-fila {
+  background: none;
+  border: none;
+  color: #A0AEC0; /* Gris sutil por defecto */
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.btn-eliminar-jugador-fila:hover {
+  color: #E53E3E; /* Rojo FIBA / Alerta al pasar el mouse */
+  background-color: #FFF5F5;
+}
+
+.btn-eliminar-jugador-fila .material-symbols-outlined {
+  font-size: 22px;
+}
+
+
+
+/* ==========================================================================
+   PANTALLA: DETALLE DE EQUIPO Y MODAL
+   ========================================================================== */
+
+.detalle-equipo-page {
+  padding: 24px;
+  background-color: #F6F6F4;
+  font-family: 'Inter', sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.detalle-header-card {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  padding: 24px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  margin-bottom: 24px;
+}
+
+.detalle-club-bloque {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.detalle-escudo-wrapper {
+  width: 70px;
+  height: 70px;
+  background-color: #F8FAFC;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #E2E8F0;
+}
+
+.detalle-escudo-wrapper img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.detalle-club-texto h1 {
+  margin: 0 0 4px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.localidad-tag {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+/* Acciones de administración */
+.detalle-acciones-admin {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-action-modificar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #FFFFFF;
+  color: #4a0404;
+  border: 1px solid #4a0404;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-action-modificar:hover {
+  background-color: #FFF5F5;
+}
+
+.btn-action-eliminar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #4a0404;
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-action-eliminar:hover {
+  background-color: #310202;
+}
+
+/* Grid Layout de contenido */
+.detalle-grid-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .detalle-grid-layout {
+    grid-template-columns: 1fr;
+  }
+  .detalle-header-card {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+}
+
+.sub-bloque-info {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  margin-bottom: 24px;
+}
+
+.sub-bloque-info h2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #4a0404;
+  letter-spacing: 0.5px;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* Tarjeta Entrenador */
+.entrenador-box-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: #F8FAFC;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #EDF2F7;
+}
+
+.icon-entrenador {
+  font-size: 32px;
+  color: #718096;
+}
+
+.entrenador-box-card h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #1A1A1A;
+}
+
+.entrenador-box-card p {
+  margin: 2px 0 0 0;
+  font-size: 13px;
+  color: #A0AEC0;
+}
+
+/* Jugadores */
+.lista-jugadores-tabla {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-jugador-fila-detalle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.item-jugador-fila-detalle:last-child {
+  border-bottom: none;
+}
+
+.avatar-anonimo {
+  width: 36px;
+  height: 36px;
+  background-color: #E2E8F0;
+  color: #4A5568;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.jugador-datos-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.jugador-full-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2D3748;
+}
+
+.jugador-categoria-badge {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  color: #718096;
+}
+
+/* Score Cards de Estadísticas */
+.grid-score-cards-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.stat-card-mini {
+  background-color: #F8FAFC;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid #EDF2F7;
+}
+
+.stat-valor {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #718096;
+}
+
+.card-ganados .stat-valor { color: #38A169; }
+.card-perdidos .stat-valor { color: #E53E3E; }
+.card-puntos .stat-valor { color: #4a0404; }
+
+/* Mini Fixture */
+.fixture-mini-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarjeta-fixture-mini {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: #F8FAFC;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #EDF2F7;
+}
+
+.indicador-resultado {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.partido-ganado { background-color: #E6FFFA; color: #319795; }
+.partido-perdido { background-color: #FFF5F5; color: #E53E3E; }
+.partido-pendiente { background-color: #EDF2F7; color: #4A5568; }
+.schedule-icon { font-size: 16px; }
+
+.info-rival-marcador {
+  flex-grow: 1;
+}
+
+.rival-nombre {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2D3748;
+}
+
+.fecha-estadio-meta {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  color: #A0AEC0;
+}
+
+.marcador-mini-score {
+  font-weight: 700;
+  color: #1A1A1A;
+  font-size: 15px;
+}
+
+.sin-datos-aviso {
+  color: #A0AEC0;
+  font-size: 14px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* --- MODAL BACKDROP --- */
+.modal-overlay-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-confirmar-card {
+  background-color: #FFFFFF;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 440px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  animation: fadeIn 0.15s ease-out;
+}
+
+.icon-advertencia-modal {
+  font-size: 48px;
+  color: #E53E3E;
+  margin-bottom: 16px;
+}
+
+.modal-confirmar-card h2 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  color: #1A1A1A;
+}
+
+.modal-confirmar-card p {
+  font-size: 14px;
+  color: #718096;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.modal-acciones-wrapper {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.btn-modal-cancelar {
+  background-color: #EDF2F7;
+  color: #4A5568;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-modal-confirmar-borrar {
+  background-color: #E53E3E;
+  color: #FFFFFF;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-modal-confirmar-borrar:hover {
+  background-color: #C53030;
+}
+
+.alerta-error-modal {
+  background-color: #FFF5F5;
+  color: #C53030;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+.header-edicion-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.badge-edicion-mode {
+  background-color: #FEFCBF;
+  color: #B7791F;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.actual-file-info {
+  background-color: #EDF2F7 !important;
+  color: #4A5568 !important;
+  border: 1px dashed #CBD5E0 !important;
+}
+
+
+
+
+/* =========================================================================
+   ESTILOS GENERALES Y CONFIGURACIÓN DE MODALES
+   ========================================================================= */
+
+/* Fondo oscuro translúcido */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4) !important; /* Más sutil para centrar la atención en el modal */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Contenedor del Modal Base (Mantiene la estructura limpia) */
+.modal-contenedor {
+  background-color: #ffffff;
+  padding: 32px;
+  border-radius: 12px; /* Esquinas redondeadas según el prototipo */
+  width: 90%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Ajustes específicos de ancho por tipo de modal */
+.modal-partido {
+  max-width: 650px; /* Un poco más ancho para el flujo de dos columnas */
+}
+
+.modal-resultado {
+  max-width: 480px;
+}
+
+/* Títulos principales (PARTIDO / RESULTADOS) */
+.modal-contenedor h2 {
+  margin: 0 0 24px 0;
+  font-family: 'Inter', sans-serif; /* Cambiado por Inter/sans-serif según prototipo */
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #5b0612; /* Color borravino institucional */
+}
+
+/* Botón de cerrar de la esquina superior derecha (X) */
+.modal-cerrar-x {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #1e1e1e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+
+.modal-cerrar-x:hover {
+  transform: scale(1.1);
+}
+
+/* =========================================================================
+   ELEMENTOS DE FORMULARIO (CAMPOS DE ENTRADA, SELECTS Y LABELS)
+   ========================================================================= */
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Fila de doble columna para Local/Visitante y Fecha/Horario */
+.form-fila-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* Etiquetas (Labels) */
+.modal-contenedor label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e1e1e;
+}
+
+.modal-contenedor label span {
+  color: #d9383a; /* Asterisco rojo de requerido */
+  margin-left: 2px;
+}
+
+/* Campos de texto, selectores y números */
+.modal-contenedor input[type="text"],
+.modal-contenedor input[type="date"],
+.modal-contenedor input[type="time"],
+.modal-contenedor input[type="number"],
+.modal-contenedor select {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  color: #1e1e1e;
+  background-color: #ffffff;
+  border: 1px solid #1e1e1e; /* Borde fino oscuro continuo del prototipo */
+  border-radius: 8px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Placeholders grisados */
+.modal-contenedor input::placeholder {
+  color: #a3a3a3;
+}
+
+/* Enfoque de los campos */
+.modal-contenedor input:focus,
+.modal-contenedor select:focus {
+  border-color: #5b0612;
+  box-shadow: 0 0 0 2px rgba(91, 6, 18, 0.1);
+}
+
+/* Estilo específico para inputs de goles/puntos alineados horizontalmente con el nombre del equipo */
+.fila-resultado-equipo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.nombre-equipo-resultado {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e1e1e;
+}
+
+.input-resultado-puntos {
+  max-width: 240px; /* Limita el ancho del input de puntos como en la segunda imagen */
+}
+
+/* =========================================================================
+   BOTONES DE ACCIÓN (CARGAR Y CANCELAR)
+   ========================================================================= */
+
+.modal-acciones {
+  display: flex;
+  justify-content: center; /* Centrados como en el prototipo */
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* Botón Cancelar (Borde borravino, fondo blanco) */
+.btn-modal-cancelar {
+  padding: 12px 32px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  color: #5b0612;
+  background-color: #ffffff;
+  border: 1px solid #5b0612;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  min-width: 120px;
+  text-align: center;
+}
+
+.btn-modal-cancelar:hover {
+  background-color: #fdf2f4;
+}
+
+/* Botón Cargar / Guardar (Fondo borravino pleno, texto blanco) */
+.btn-modal-cargar {
+  padding: 12px 32px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  background-color: #5b0612; /* Ajustado al tono exacto de tus capturas */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  min-width: 120px;
+  text-align: center;
+}
+
+.btn-modal-cargar:hover {
+  background-color: #42040c;
+}

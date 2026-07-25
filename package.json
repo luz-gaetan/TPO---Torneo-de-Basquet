@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +15,16 @@
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "express": "^5.2.1",
-    "mysql2": "^3.20.0"
-  }
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.20.0",
+    "react-router-dom": "^7.18.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luz-gaetan/TPO---Torneo-de-Basquet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/luz-gaetan/TPO---Torneo-de-Basquet/issues"
+  },
+  "homepage": "https://github.com/luz-gaetan/TPO---Torneo-de-Basquet#readme"
 }
